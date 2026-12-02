@@ -79,7 +79,7 @@ class receptSeeder extends Seeder
                 'bereidingstijd' => 30,
                 'aantal_personen' => 3,
                 'kosten_pp' => 3,
-                'bron' => 'Oma van Benett',
+                'bron' => 'Menno',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],

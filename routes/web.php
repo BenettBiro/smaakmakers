@@ -11,6 +11,7 @@ Route::get('/info', function () {
     return view('info');
 });
 Route::get('/keukens/{keuken}', [KeukenController::class, 'show']);
-Route::get('/keukens', [KeukenController::class, 'index']);
-Route::get('/recepts', [ReceptController::class, 'index']);
-Route::get('/recepts/{recepts}', [ReceptController::class, 'show']);
+Route::resource('/keukens', KeukenController::class);
+Route::resource('/recepts', ReceptController::class);
+Route::get('/recepts/{recept}', [ReceptController::class, 'show']);
+Route::resource('recepts', ReceptController::class);

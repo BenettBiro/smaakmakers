@@ -21,6 +21,7 @@
                     </h2>
                     <p>{{ $keukens->discription }}</p>
                 </div>
+             
             @endforeach
         </div>
     @endif
