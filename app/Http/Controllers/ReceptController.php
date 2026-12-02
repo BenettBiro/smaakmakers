@@ -69,13 +69,16 @@ class ReceptController extends Controller
 
         $recept->update($request->all());
 
-        return redirect('/recepts/'.$recept->id);
+      $recept->update($request->all());
+
+    return redirect('/recepts/' . $recept->id)->with('success', 'Het recept is aangepast.');
     }
 
     public function destroy(Recept $recept)
     {
         $recept->delete();
 
-        return redirect('/recepts');
+       $recept->delete();
+        return redirect('/recepts')->with('success', 'Het recept is verwijderd.');
     }
 }
