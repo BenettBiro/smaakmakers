@@ -4,29 +4,31 @@
     <meta charset="UTF-8">
     <title>{{ $recept->titel }}</title>
 </head>
-<body>
-    <a href="/recepts">← Terug naar recepten</a>
+<x-layout title="recepten detail">
 
-    <h1>{{ $recept->titel }}</h1>
-    <p><strong>Keuken:</strong> {{ $recept->keuken->name }}</p>
-
-    <p>{{ $recept->inleiding }}</p>
-
-    <ul>
-        <li>Bereidingstijd: {{ $recept->bereidingstijd }} minuten</li>
-        <li>Aantal personen: {{ $recept->aantal_personen }}</li>
-        <li>Kosten per persoon: €{{ $recept->kosten_pp }}</li>
-    </ul>
-
-    @if($recept->bron)
+    <body>
+        <a href="/recepts">← Terug naar recepten</a>
+        
+        <h1>{{ $recept->titel }}</h1>
+        <p><strong>Keuken:</strong> {{ $recept->keuken->name }}</p>
+        
+        <p>{{ $recept->inleiding }}</p>
+        
+        <ul>
+            <li>Bereidingstijd: {{ $recept->bereidingstijd }} minuten</li>
+            <li>Aantal personen: {{ $recept->aantal_personen }}</li>
+            <li>Kosten per persoon: €{{ $recept->kosten_pp }}</li>
+        </ul>
+        
+        @if($recept->bron)
         <p><em>Bron: {{ $recept->bron }}</em></p>
-    @endif
-
+        @endif
+        
     <h2>Bereiding</h2>
-
+    
     @if($recept->stappen->isEmpty())
         <p>Er zijn nog geen stappen voor dit recept.</p>
-    @else
+        @else
         @foreach($recept->stappen as $stap)
             <div>
                 <p><strong>Stap {{ $stap->volgnummer }}:</strong> {{ $stap->beschrijving }}</p>
@@ -34,9 +36,10 @@
                     <p><em>Tip: {{ $stap->tip }}</em></p>
                 @endif
             </div>
-        @endforeach
-    @endif
-
+            @endforeach
+            @endif
+            
     <a href="/recepts/{{ $recept->id }}/edit">Recept aanpassen</a>
 </body>
+</x-layout>
 </html>
