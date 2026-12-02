@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Keuken;
 use App\Models\Recept;
 use Illuminate\Http\Request;
+use App\Models\Stap;
+use Illuminate\Validation\Rule;
 
 class ReceptController extends Controller
 {
@@ -16,6 +18,31 @@ class ReceptController extends Controller
 
         return view('Recept.index', compact('recept', 'zoek'));
     }
+    public function stapToevoegen(Request $request, Recept $recept)
+{
+    $request->validate([
+        'volgnummer' => [
+            'required',
+            'integer',
+            'min:1',
+            Rule::unique('stap', 'volgnummer')->where('recept_id', $recept->id),
+        ],
+        'beschrijving' => 'required',
+        'tip' => 'nullable',
+    ]);
+
+    $recept->stappen()->create($request->all());
+
+    return redirect('/recepts/' . $recept->id);
+}
+
+public function stapVerwijderen(Stap $stap)
+{
+    $receptId = $stap->recept_id;
+    $stap->delete();
+
+    return redirect('/recepts/' . $receptId);
+}
 
     public function show(Recept $recept)
     {

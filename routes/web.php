@@ -15,3 +15,5 @@ Route::resource('/keukens', KeukenController::class);
 Route::resource('/recepts', ReceptController::class);
 Route::get('/recepts/{recept}', [ReceptController::class, 'show']);
 Route::resource('recepts', ReceptController::class);
+Route::post('/recepts/{recept}/stappen', [ReceptController::class, 'stapToevoegen']);
+Route::delete('/stappen/{stap}', [ReceptController::class, 'stapVerwijderen']);

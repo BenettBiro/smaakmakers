@@ -9,7 +9,7 @@ class KeukenController extends Controller
 {
       public function index()
 {
-    // Lijst alle categorieën ophalen
+    
     $keuken = Keuken::all();
     return view('Keuken.index', compact('keuken'));
 }
